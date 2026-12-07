@@ -7,7 +7,7 @@ from datetime import date
 
 BACKUP_FILE="backup_schedule.xlsx"
 
-st.set_page_config(page_title='Название',layout='wide')
+st.set_page_config(page_title='Расписание внеурочных занятий',layout='wide')
 st.title('Расписание внеурочных занятий МАОУ СОШ № 211 им. Л. И. Сидоренко')
 
 @st.cache_data(ttl=1800)
@@ -55,7 +55,7 @@ if df is not None:
     required_columns=["Класс","Предмет","Учитель"]
     missing_cols=[col for col in required_columns if col not in df.columns]
     if missing_cols:
-        st.error(f"Ошибка структуры данных: в Excel-файле не найдены обязательные"
+        st.error(f"Ошибка структуры данных: в Excel-файле не найдены обязательные "
                  f"колонки {missing_cols}. Проверьте заголовки в таблице!")
         st.stop()
         
@@ -90,7 +90,7 @@ if df is not None:
         if select_day!='Все дни':
             df_display=df_display[df_display['День недели']==select_day]
 
-    tab1,tab2,tab3=st.tabs(['Рассписание','Важная информация','Обратная связь'])
+    tab1,tab2,tab3=st.tabs(['Расписание','Важная информация','Обратная связь'])
 
     with tab1:
        st.dataframe(df_display,use_container_width=True) 
@@ -101,25 +101,24 @@ if df is not None:
         with col1:
             st.link_button('Банк ОГЭ (ФИПИ)','https://fipi.ru')
         with col2:
-            st.link_button('Банк ЕГЭ ( ФИПИ)','https://fipi.ru')
+            st.link_button('Банк ЕГЭ (ФИПИ)','https://fipi.ru')
         st.markdown('---')
 
         with st.expander('Важные даты для 9 и 11 классов: контрольные, собеседования, сочинения'):
             st.write('Итоговое собеседование (9 класс): Февраль 2027 г.')
             st.write('Итоговое сочинение (11 класс): Декабрь 2026 г.')
-        with st.expander('что делать если возниклт вопросы или ошибки?'):
-            st.write('Если не нашли свое рассписание или хотите уточнить:')
-            st.write('Тут прописать завуча', 'кабинет:')
+        with st.expander('Что делать, если возникли вопросы или ошибки?'):
+            st.write('Если не нашли свое расписание или хотите уточнить информацию:')
+            st.write('Обратитесь к классному руководителю или завучу школы.')
 
     with tab3:
         st.subheader("Обратная связь и развитие проекта")
-        st.write("Помогите сделать рассписание и проект еще удобнее! Вы можете оставить свой отзыв."
-                 "или предложить идею для добавления новых функций."
-        )
+        st.write("Помогите сделать расписание и проект ещё удобнее! "
+         "Вы можете оставить отзыв или предложить идею для новых функций.")
         colus1,colus2=st.columns(2)
         with colus1:
-            st.link_button("Написать в Telegram - канал","t.me/+SzWQWPo7yExhMmly")
+            st.link_button("Написать в Telegram - канал","https://t.me/+SzWQWPo7yExhMmly")
         with colus2:
             st.link_button("Написать в MAX - канал","https://max.ru/join/8xRyuS1aUwLlpKEYtGZIZ4lUq5qSAXZDLR2CGMfVIH8")
 else:
-    st.error("Ненайдено на диске")
+    st.error("Файл расписания не найден. Обратитесь к администратору")
