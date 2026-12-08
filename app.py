@@ -117,7 +117,7 @@ if df is not None:
          "Вы можете оставить отзыв или предложить идею для новых функций.")
         colus1,colus2=st.columns(2)
         with colus1:
-            st.link_button("Написать в Telegram - канал","https://t.me/+SzWQWPo7yExhMmly")
+            st.write("Напишите на почту разработчику: cyril.elezov@yandex.ru")
         with colus2:
             st.link_button("Написать в MAX - канал","https://max.ru/join/8xRyuS1aUwLlpKEYtGZIZ4lUq5qSAXZDLR2CGMfVIH8")
 else:
